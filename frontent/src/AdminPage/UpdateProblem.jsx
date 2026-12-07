@@ -28,7 +28,12 @@ const problemSchema = z.object({
     language: z.string().min(1),
     completeCode: z.string().min(1, "Complete code is required"),
   })).min(1),
+  driverCode: z.array(z.object({
+    language: z.string().min(1),
+    code: z.string().optional(),
+  })).optional(),
 });
+
 
 const UpdateProblem = () => {
   const [isUpdating, setIsUpdating] = useState(false);
@@ -174,10 +179,15 @@ const UpdateProblem = () => {
                 <label className="label"><span className="label-text text-sm">Initial Code (shown to user)</span></label>
                 <textarea {...register(`startCode.${index}.initialCode`)} className="textarea textarea-bordered w-full font-mono text-sm" rows={4} />
               </div>
-              <div className="form-control">
+              <div className="form-control mb-3">
                 <label className="label"><span className="label-text text-sm">Reference Solution</span></label>
                 <textarea {...register(`refranceSolution.${index}.completeCode`)} className="textarea textarea-bordered w-full font-mono text-sm" rows={4} />
               </div>
+              <div className="form-control">
+                <label className="label"><span className="label-text text-sm">Driver Code (Hidden Wrapper)</span></label>
+                <textarea {...register(`driverCode.${index}.code`)} className="textarea textarea-bordered w-full font-mono text-sm" rows={4} placeholder="Hidden code to read inputs, call the user's function, and print the output." />
+              </div>
+
             </div>
           ))}
         </div>

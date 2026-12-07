@@ -243,7 +243,7 @@ const Homepage = () => {
               <li><a href="#" className="hover:text-blue-400 transition">Home</a></li>
               <li><a href="#" className="hover:text-blue-400 transition">Problems</a></li>
               <li><a href="#" className="hover:text-blue-400 transition">Leaderboard</a></li>
-              <li><Link to="/about" className="hover:text-blue-400 transition">About Us</Link></li>
+
             </ul>
           </div>
 

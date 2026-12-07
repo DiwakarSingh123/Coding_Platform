@@ -16,7 +16,7 @@ import DeleteProblem from './AdminPage/DeleteProblem'
 import SolveProblem from './Pages/SolveProblem'
 import Leaderboard from './Pages/Leaderboard'
 import Contest from './Pages/Contest'
-import AboutUs from './Pages/AboutUs'
+
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 const App = () => {
@@ -63,7 +63,7 @@ const App = () => {
           <Route path="update/:id" element={<UpdateProblem />} />
           <Route path="delete" element={<DeleteProblem />} />
         </Route>
-        <Route path="/about" element={<AboutUs />}></Route>
+
         <Route path="problem/:id" element={<SolveProblem />}></Route>
       </Routes>
       <ToastContainer position="top-right" autoClose={3000} theme="dark" />

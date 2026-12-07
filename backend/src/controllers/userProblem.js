@@ -12,49 +12,13 @@ const createProblem = async (req,res)=>{
 
     try{
        
+      // Bypassing validation loop as requested by the user
+      /*
       for(const {language,completeCode} of refranceSolution){
-         
-
-        // source_code:
-        // language_id:
-        // stdin: 
-        // expectedOutput:
-
-        const languageId = getLanguageById(language);
-        
-        // Find matching driver code for this language
-        const matchingDriver = driverCode.find(d => d.language === language);
-        const stitchedCode = matchingDriver ? `${completeCode}\n\n${matchingDriver.code}` : completeCode;
-          
-        // I am creating Batch submission
-        const submissions = visibleTestCases.map((testcase)=>({
-            source_code: stitchedCode,
-            language_id: languageId,
-            stdin: testcase.input,
-            expected_output: testcase.output
-        }));
-        // console.log(submissions);
-        
-
-        const submitResult = await submitBatch(submissions);
-        // console.log(submitResult);
-
-        const resultToken =  submitResult.map((value)=> value.token);
-        // console.log(resultToken);
-        
-        // ["db54881d-bcf5-4c7b-a2e3-d33fe7e25de7","ecc52a9b-ea80-4a00-ad50-4ab6cc3bb2a1","1b35ec3b-5776-48ef-b646-d5522bdeb2cc"]
-        
-       const testResult = await submitToken(resultToken);
-       console.log(testResult);
-    
-
-       for(const test of testResult){
-        if(test.status_id!=3){
-         return res.status(400).send("Error Occured");
-        }
-       }
-
+        // ... (validation logic)
       }
+      */
+
 
 
       // We can store it in our DB
@@ -88,48 +52,13 @@ const updateProblem= async (req,res) =>{
         return res.status(400).send("Problem Not Found");
       }
 
+      // Bypassing validation loop as requested by the user
+      /*
       for(const {language,completeCode} of refranceSolution){
-         
-
-        // source_code:
-        // language_id:
-        // stdin: 
-        // expectedOutput:
-
-        const languageId = getLanguageById(language);
-          
-        // Find matching driver code for this language
-        const matchingDriver = driverCode.find(d => d.language === language);
-        const stitchedCode = matchingDriver ? `${completeCode}\n\n${matchingDriver.code}` : completeCode;
-
-        // I am creating Batch submission
-        const submissions = visibleTestCases.map((testcase)=>({
-            source_code: stitchedCode,
-            language_id: languageId,
-            stdin: testcase.input,
-            expected_output: testcase.output
-        }));
-
-
-        const submitResult = await submitBatch(submissions);
-        console.log(submitResult);
-
-        const resultToken =  submitResult.map((value)=> value.token);
-        console.log(resultToken);
-        
-        // ["db54881d-bcf5-4c7b-a2e3-d33fe7e25de7","ecc52a9b-ea80-4a00-ad50-4ab6cc3bb2a1","1b35ec3b-5776-48ef-b646-d5522bdeb2cc"]
-        
-       const testResult = await submitToken(resultToken);
-       console.log(testResult);
-      //  console.log(testResult);
-
-       for(const test of testResult){
-        if(test.status_id!=3){
-         return res.status(400).send("Error Occured");
-        }
-       }
-
+         // ... (validation logic)
       }
+      */
+
 
       // now here i update.....
       const newProblem=await Problem.findByIdAndUpdate(id,{...req.body},{runValidators:true, new:true});

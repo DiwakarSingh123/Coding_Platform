@@ -43,7 +43,7 @@ const Navbar = () => {
                     <li><Link to="/problems" className="hover:text-orange-400" >Problems</Link></li>
                     <li><Link to="/contests" className="hover:text-orange-400">Contests</Link></li>
                     <li><Link to="/leaderboard" className="hover:text-orange-400">Leaderboard</Link></li>
-                    <li><Link to="/about" className="hover:text-orange-400">About Us</Link></li>
+
                 </ul>
 
                 {/* Auth Buttons - Desktop */}
@@ -78,7 +78,7 @@ const Navbar = () => {
                             <li><Link to="/problems" onClick={() => setIsMenuOpen(false)} className="hover:text-orange-400 block py-2">Problems</Link></li>
                             <li><Link to="/contests" onClick={() => setIsMenuOpen(false)} className="hover:text-orange-400 block py-2">Contests</Link></li>
                             <li><Link to="/leaderboard" onClick={() => setIsMenuOpen(false)} className="hover:text-orange-400 block py-2">Leaderboard</Link></li>
-                            <li><Link to="/about" onClick={() => setIsMenuOpen(false)} className="hover:text-orange-400 block py-2">About Us</Link></li>
+
                         </ul>
                         <div className="pt-4 border-t border-gray-800">
                             {!isAuthenticated ?

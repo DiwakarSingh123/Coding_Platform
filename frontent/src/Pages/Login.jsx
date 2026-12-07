@@ -30,7 +30,6 @@ const Login = () => {
     dispatch(loginUser(data));
   };
 
-  // Redirect after successful auth
   useEffect(() => {
     if (isAuthenticated && user) {
       if (user.role === "admin") {
@@ -41,7 +40,6 @@ const Login = () => {
     }
   }, [isAuthenticated, user, navigate]);
 
-  // Show error toast
   useEffect(() => {
     if (error) {
       toast.error(error);
@@ -51,14 +49,10 @@ const Login = () => {
   const handleGoogleLogin = async () => {
     try {
       setGoogleLoading(true);
-      // Open Firebase Google popup
       const result = await signInWithPopup(auth, provider);
-      // Get the real Google OAuth ID token (NOT the Firebase token)
       const credential = GoogleAuthProvider.credentialFromResult(result);
       const idToken = credential.idToken;
-      // Send to backend to create/find user and issue JWT cookie
       await dispatch(googleLogin(idToken)).unwrap();
-      // Navigation handled by the useEffect above
     } catch (err) {
       console.error("Google login error:", err);
       toast.error("Google sign-in failed. Please try again.");
@@ -73,12 +67,9 @@ const Login = () => {
         <div className="text-center mb-6">
           <div className="text-yellow-400 text-3xl mb-2">{`</>`}</div>
           <h1 className="text-2xl font-bold">Welcome Back! to <span className="text-yellow-400 text-3xl mb-2">CodeZenith</span></h1>
-          <p className="text-gray-400 text-sm">
-            Sign in to continue your journey.
-          </p>
+          <p className="text-gray-400 text-sm">Sign in to continue your journey.</p>
         </div>
 
-        {/* Email */}
         <div className="mb-4">
           <label className="block text-sm mb-1">Email Address</label>
           <input
@@ -90,7 +81,6 @@ const Login = () => {
           {errors.emailId && (<span className='text-red-600 text-[13px]'>{errors.emailId.message}</span>)}
         </div>
 
-        {/* Password */}
         <div className="mb-4 relative">
           <button
             type="button"
@@ -114,7 +104,6 @@ const Login = () => {
           </span>
         </div>
 
-        {/* Sign In Button */}
         <button
           type="submit"
           disabled={loading}
@@ -123,14 +112,12 @@ const Login = () => {
           {loading ? "Signing in..." : "Sign In"}
         </button>
 
-        {/* Divider */}
         <div className="flex items-center mb-4">
           <hr className="flex-grow border-gray-700" />
           <span className="px-2 text-gray-500 text-sm">OR</span>
           <hr className="flex-grow border-gray-700" />
         </div>
 
-        {/* Google Button */}
         <button
           type="button"
           onClick={handleGoogleLogin}
@@ -145,7 +132,6 @@ const Login = () => {
           {googleLoading ? "Signing in..." : "Sign in with Google"}
         </button>
 
-        {/* Sign up Link */}
         <p className="text-center text-sm mt-4 text-gray-400">
           Don't have an account yet?{' '}
           <span className="font-medium text-yellow-400 hover:underline">

@@ -36,8 +36,15 @@ const problemSchema = z.object({
             language: z.enum(['C++', 'Java', 'JavaScript']),
             completeCode: z.string().min(1, 'Complete code is required')
         })
-    ).length(3, 'All three languages required')
+    ).length(3, 'All three languages required'),
+    driverCode: z.array(
+        z.object({
+            language: z.enum(['C++', 'Java', 'JavaScript']),
+            code: z.string().optional()
+        })
+    ).optional()
 });
+
 
 const CreateProblem = () => {
     const [isSubmitting, setIsSubmitting] = React.useState(false);
@@ -81,10 +88,10 @@ const CreateProblem = () => {
     const onSubmit = async (data) => {
         setIsSubmitting(true);
         try {
-            // strip driverCode before sending — not in DB schema
-            const { driverCode, ...payload } = { ...data, problemCreator: user?._id };
+            const payload = { ...data, problemCreator: user?._id };
             await axiosClient.post('/problem/create', payload);
             alert('Problem created successfully!');
+
             navigate('/');
         } catch (error) {
             console.error(error);

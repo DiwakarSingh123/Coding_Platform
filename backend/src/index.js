@@ -49,15 +49,27 @@ app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
 async function inilizeConnection() {
     try {
-        await Promise.all([main(), redisClient.connect()]);
-        console.log("Database & Redis connected");
+        await main(); // Connect to Database
+        console.log("Database connected");
     } catch (err) {
-        console.error("Connection error:", err.message);
+        console.error("Database connection error:", err.message);
+    }
+
+    // Connect to Redis separately and don't block the server startup
+    try {
+        redisClient.connect().then(() => {
+            console.log("Redis connected");
+        }).catch(err => {
+            console.error("Redis connection failed (Continuing without Redis):", err.message);
+        });
+    } catch (err) {
+        console.error("Redis initialization error:", err.message);
     }
 
     app.listen(process.env.PORT_NUMBER || 8000, () => {
         console.log("Server listening at Port " + (process.env.PORT_NUMBER || 8000));
     });
 }
+
 
 inilizeConnection();

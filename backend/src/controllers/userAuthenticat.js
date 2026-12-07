@@ -51,9 +51,11 @@ const login = async (req, res) => {
 const logout = async (req, res) => {
     try {
         const token = req.cookies.token;
-        const payload = jwt.decode(token);
-        await redisClient.set(`token:${token}`, 'Blocked');
-        await redisClient.expireAt(`token:${token}`, payload.exp);
+        if (token && redisClient.isReady) {
+            const payload = jwt.decode(token);
+            await redisClient.set(`token:${token}`, 'Blocked');
+            if (payload?.exp) await redisClient.expireAt(`token:${token}`, payload.exp);
+        }
         res.cookie('token', null, { expires: new Date(Date.now()), ...(isProd && { sameSite: 'none', secure: true }) });
         res.status(200).json({ message: 'Logout Successfully' });
     } catch (err) {
